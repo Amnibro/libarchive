@@ -2555,7 +2555,8 @@ set_date_time(unsigned char *p, time_t t)
 {
 	struct tm tm;
 
-	if (!get_tmfromtime(&tm, &t)) {
+	if (!get_tmfromtime(&tm, &t) ||
+	    tm.tm_year < 1 - 1900 || tm.tm_year > 9999 - 1900) {
 		set_date_time_null(p);
 		return;
 	}
@@ -2574,7 +2575,8 @@ set_time_915(unsigned char *p, time_t t)
 {
 	struct tm tm;
 
-	if (!get_tmfromtime(&tm, &t)) {
+	if (!get_tmfromtime(&tm, &t) ||
+	    tm.tm_year < 0 || tm.tm_year > 255) {
 		memset(p, 0, 7);
 		return;
 	}
